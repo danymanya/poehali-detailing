@@ -117,3 +117,6 @@ body{background:var(--base);line-height:1.55}h1,h2,h3{font-weight:800;letter-spa
 .callback-form .lead-status{color:#e2ddd5}
 .wash-summary{bottom:0;margin-bottom:0}
 @media(max-width:740px){.wash-summary{bottom:0;margin-bottom:0}}
+
+/* Consistent image height across odd and even service cards. */
+#services .service-media,#services .service:nth-child(even) .service-media{aspect-ratio:16/10;flex:none}
