@@ -1,0 +1,1 @@
+(()=>{"use strict";const form=document.querySelector("#callback-form");if(form){form.querySelector("fieldset").disabled=false;form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;document.getElementById("lead-status").textContent="Форма заполнена корректно. В предпросмотре заявка не отправляется.";});}})();
