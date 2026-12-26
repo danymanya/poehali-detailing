@@ -1,0 +1,49 @@
+.wordmark,.site-footer .wordmark{display:flex;width:auto;justify-content:flex-start;align-items:flex-start;gap:7px}.wordmark b{font:600 19px/1.1 Manrope,Arial,sans-serif;letter-spacing:.11em}.wordmark span{font-size:8px;letter-spacing:.18em}
+.hero .hero-contact-group{width:min(100%,440px)}
+.callback-form .lead-status:empty{display:none}.callback-form .button:disabled{opacity:.55}
+@media(max-width:740px){.wordmark b{font-size:16px}.wordmark span{font-size:7px}}
+@media(max-width:365px){.mast .wordmark span{display:none}.hero .hero-primary .button{padding-inline:7px;font-size:12px}.facts small{overflow-wrap:anywhere}}
+@media(max-width:740px){.js .mast-inner{flex-wrap:nowrap}.mast .wordmark{display:grid;gap:3px;margin-right:auto}.mast .wordmark span{font-size:7px;letter-spacing:.1em}.mast .mast-cta{flex-shrink:0}.mast .menu{flex-shrink:0}}
+
+/* Full-bleed hero: focus the desktop crop on the car, not the top of the building. */
+.hero{min-height:100vh;min-height:100svh}
+.hero-art,.hero-art img{inset:0;width:100%;height:100%}
+.hero-art img{object-fit:cover;object-position:58% 79%}
+.hero-art::after{background:linear-gradient(90deg,#090909eb 0%,#09090998 39%,#09090919 79%),linear-gradient(0deg,#101010e0 0%,transparent 42%)}
+@media(min-width:1500px) and (min-aspect-ratio:2/1){.hero{min-height:51vw}}
+@media(max-width:740px){.hero{min-height:100svh}.hero-body{padding-bottom:84px}.hero-art img{object-position:59% 68%}.hero-art::after{background:linear-gradient(0deg,#0d0e0eee 0%,#0d0e0eb8 34%,#0d0e0e25 72%,#0d0e0e32 100%)}}
+.review-grid .review-copy{white-space:pre-line;display:block;max-height:none;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+
+/* Updated local gallery, consistent image loading and car-focused crops. */
+.hero-art img{object-position:center 55%}
+.gallery-link:nth-child(1) img{object-position:center 62%}
+.gallery-link:nth-child(2) img{object-position:center 58%}
+.gallery-link:nth-child(3) img{object-position:center 65%}
+.gallery-link:nth-child(4) img{object-position:center 57%}
+.gallery-link:nth-child(5) img{object-position:center 77%}
+.gallery-link:nth-child(6) img{object-position:center 53%}
+.service-media img{object-fit:contain;background:#111}
+.service-media{aspect-ratio:3/4;max-height:none}
+.callback-form .callback-intro{overflow-wrap:anywhere}
+@media(max-width:740px){.hero-art img{object-position:center 58%}.service-media{aspect-ratio:3/4;max-height:none}.service-media img{object-fit:contain}}
+
+/* Preserve the portrait photograph on the right so the sign and car remain in view. */
+.hero{background:#0d0e0e}
+.hero-art img{inset:0 0 0 auto;width:auto;max-width:100%;height:100%;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent 0%,#000 14%)}
+.hero h1{max-width:min(780px,52vw)}
+.hero-art::after{background:linear-gradient(90deg,#0d0e0e 0%,#0d0e0e 47%,#0d0e0e99 54%,#0d0e0e00 65%),linear-gradient(0deg,#0d0e0e85,transparent 15%)}
+@media(min-width:741px) and (max-width:1100px){
+  .hero-art::after{background:linear-gradient(90deg,#0d0e0e 0%,#0d0e0ee0 38%,#0d0e0e60 57%,transparent 73%),linear-gradient(0deg,#0d0e0e99,transparent 15%)}
+}
+@media(max-width:740px){
+  .hero{min-height:max(100svh,calc(125vw + 355px));}
+  .hero-art img{inset:var(--rail) auto auto 0;width:100%;height:auto;max-height:calc(100vw * 4 / 3);object-fit:contain;object-position:center top;mask-image:linear-gradient(0deg,transparent 0%,#000 17%)}
+  .hero h1{max-width:100%}
+  .hero-art::after{background:linear-gradient(0deg,#0d0e0e 0%,#0d0e0e 30%,#0d0e0e00 55%,#0d0e0e00 100%)}
+  .hero-body{padding-bottom:84px}
+}
+
+.callback-form .callback-policy{font-size:12px;line-height:1.55;margin:-8px 0 18px}.callback-form .callback-policy a{text-decoration:underline;text-underline-offset:3px}
+
+.demo-preview-note{padding:5px 16px;margin:0;text-align:center;font-size:11px;letter-spacing:.04em;color:#d4d4d4;background:#17191b}.demo-preview-note[hidden]{display:none}
+#online-booking[hidden]{display:none!important}
