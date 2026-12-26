@@ -97,3 +97,23 @@ body{background:var(--base);line-height:1.55}h1,h2,h3{font-weight:800;letter-spa
  .wash-summary strong{font-size:14px}.wash-summary .button{font-size:12px;padding:10px 11px}
  #services .service-body .quick-order{font-size:12px}
 }
+
+/* The old landing styles used a light form: restore explicit dark-card contrast. */
+.quote-zone{color:var(--ink)}
+.quote-band .eyebrow,.quote-band p:not(.eyebrow),.quote-side small{color:#c4c0b9}
+.quote-band .booking-intro p{color:#bbb7b0}
+.quote-band .booking-intro .eyebrow{color:#b2ada4}
+.callback-form{color:#f7f4ef!important}
+.callback-form #quote-title{font-size:clamp(28px,3vw,40px);color:#f7f4ef;line-height:1.15;letter-spacing:-.04em}
+.callback-form .callback-intro,.callback-form label,.callback-form summary{color:#e2ded7}
+.callback-form input:not([type=checkbox]),.callback-form select,.callback-form textarea{background:#181818;color:#f5f2eb;border-color:#ffffff30;color-scheme:dark}
+.callback-form input::placeholder,.callback-form textarea::placeholder{color:#a7a29a}
+.callback-form :is(input,textarea,select):focus-visible{outline:2px solid #d5ccbd;outline-offset:2px}
+.callback-form .callback-extra{border-color:#ffffff20}
+.callback-form .callback-consent input{accent-color:#e9e5dd}
+.callback-form .callback-consent a{color:#e9e5dd}
+.quote-side .callback-form .button{background:#e9e5dd;color:#171613;border-color:#e9e5dd}
+.quote-side .callback-form .button:hover{background:#fffaf0;color:#171613}
+.callback-form .lead-status{color:#e2ddd5}
+.wash-summary{bottom:0;margin-bottom:0}
+@media(max-width:740px){.wash-summary{bottom:0;margin-bottom:0}}
