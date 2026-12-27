@@ -20,6 +20,22 @@ const info={
  sound:{title:"Шумоизоляция",select:"Шумоизоляция",category:"Комфорт",price:"По запросу",description:"Помогаем сделать поездки комфортнее, уменьшив дорожный шум, гул и вибрации в салоне. Можно обсудить обработку отдельных зон, например дверей, пола или колёсных арок, либо комплексную шумоизоляцию. Подберём объём работ с учётом автомобиля и ваших пожеланий."},
  service:{title:"Сервисные работы",select:"Сервисные работы",category:"Обслуживание",price:"По запросу",description:"Обслуживание автомобиля с учётом его модели, состояния и ваших пожеланий. Расскажите, какие работы требуются или что вас беспокоит. Администратор уточнит возможность выполнения, предварительный объём работ, стоимость и время визита."}
 };
+const descriptionHighlights={"polish":["мелкие царапины, потёртости","блеск и глубину цвета","керамическое покрытие или воск"],"clean":["Глубокая очистка сидений","кондиционер кожи","сухим туманом"],"dent":["вмятину можно устранить без покраски","с сохранением заводского покрытия"],"wheel":["Сезонная замена колёс","балансировку"],"sound":["дорожный шум, гул и вибрации","дверей, пола или колёсных арок","комплексную шумоизоляцию"],"service":["Обслуживание автомобиля","предварительный объём работ, стоимость и время визита"]};
+function renderDescription(key,description){
+ const target=document.querySelector("#generic-description");
+ target.replaceChildren();
+ const phrases=(descriptionHighlights[key]||[]).map(phrase=>({phrase,at:description.indexOf(phrase)})).filter(item=>item.at>=0).sort((a,b)=>a.at-b.at);
+ let cursor=0;
+ for(const {phrase,at} of phrases){
+  if(at<cursor)continue;
+  target.append(document.createTextNode(description.slice(cursor,at)));
+  const strong=document.createElement("strong");
+  strong.textContent=phrase;
+  target.append(strong);
+  cursor=at+phrase.length;
+ }
+ target.append(document.createTextNode(description.slice(cursor)));
+}
 const matrix=[[1200,1200,1300,1400,1600,1800],[1700,1800,2000,2200,2400,2600],[2100,2200,2400,2600,2600,3000],[4900,5000,5200,5500,5500,6000]];
 const extras={quartz:[1000,1000,1200,1200,1200,1200],wax:[1700,1500,1700,1700,1700,1700],arches:[4500,5000,5500,5500,6000,6500],archesFull:[6500,7000,7500,7500,8000,8500]};
 const rub=n=>n.toLocaleString("ru-RU")+" ₽";
@@ -45,7 +61,7 @@ function detail(key,button){
  document.querySelector("#sheet-category").textContent=item.category;
  wash.hidden=key!=="wash";generic.hidden=key==="wash";
  if(key==="wash"){prices()}else{
-  document.querySelector("#generic-description").textContent=item.description;
+  renderDescription(key,item.description);
   document.querySelector("#generic-price").textContent=item.price;
  }
  sheet.showModal();document.body.classList.add("sheet-open");sheet.querySelector(".sheet-content").scrollTop=0;
